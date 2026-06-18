@@ -1,0 +1,22 @@
+vaadin:
+  launch-browser: true
+spring:
+  application:
+    name: sample-rag
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mydb
+    username: admin
+    password: admin123
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen3:4b
+      embedding:
+        model: mxbai-embed-large
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+logging:
+  level:
+    org.springframework.ai: INFO
